@@ -36,6 +36,11 @@ const fallbackServices: ServicePackage[] = [
   }
 ];
 
+const defaultContact = {
+  name: "小汐",
+  phone: "17012345678"
+};
+
 const fallbackEstimate: EstimateResponse = {
   price: 128,
   duration: "预计 45-60 分钟。到店后护理师会根据毛结、毛量和宠物状态确认最终方案。"
@@ -66,8 +71,8 @@ export default function App() {
   const [petSize, setPetSize] = useState<PetSize>("small");
   const [serviceType, setServiceType] = useState<ServiceType>("bath");
   const [visitDate, setVisitDate] = useState(getTomorrow);
-  const [contactName, setContactName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [contactName, setContactName] = useState(defaultContact.name);
+  const [phone, setPhone] = useState(defaultContact.phone);
   const [services, setServices] = useState<ServicePackage[]>(fallbackServices);
   const [estimate, setEstimate] = useState<EstimateResponse>(fallbackEstimate);
   const [status, setStatus] = useState("后端连接中...");
