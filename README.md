@@ -14,6 +14,7 @@
 
 - Frontend: React, TypeScript, Vite
 - Backend: Node.js, Express, TypeScript
+- Database: Supabase PostgreSQL
 - Tooling: tsx, concurrently
 
 ## 项目结构
@@ -42,6 +43,14 @@ npm install
 ```bash
 npm run dev
 ```
+
+启动前需要配置 Supabase PostgreSQL Session Pool 连接串：
+
+```bash
+cp .env.example .env
+```
+
+然后将 `.env` 里的 `DATABASE_URL` 改成 Supabase 控制台提供的 Session Pool 连接串。
 
 默认地址：
 
@@ -98,9 +107,11 @@ npm run build
 
 ## 数据存储
 
-当前版本没有接入真实数据库：
+当前版本使用 Supabase PostgreSQL 保存预约表单：
 
 - 套餐和价格数据写在 `server/data.ts`
-- 预约数据暂存在后端运行内存中的数组里
+- 预约表为 `public.appointments`
+- 后端通过 `DATABASE_URL` 使用 PostgreSQL Session Pool 写入
+- 表结构迁移文件在 `supabase/migrations/20260629000000_create_appointments_table.sql`
 
-后端重启后，预约数据会丢失。正式上线前建议接入 SQLite、PostgreSQL 或 MySQL。
+不要把真实 `.env` 文件提交到 Git。
